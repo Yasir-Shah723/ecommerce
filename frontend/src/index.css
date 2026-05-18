@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Outfit", system-ui, sans-serif;
+  --color-cream: #f7f3ee;
+  --color-cream-dark: #ebe4d9;
+  --color-espresso: #1a1410;
+  --color-espresso-light: #2d2620;
+  --color-bronze: #b8956c;
+  --color-bronze-light: #d4b896;
+  --color-terracotta: #c4a090;
+  --color-sage: #8b9a8b;
+  --color-rose: #d4b5a8;
+  --color-charcoal: #0f0d0b;
+  --color-glass: rgba(247, 243, 238, 0.08);
+  --color-glass-border: rgba(184, 149, 108, 0.2);
+  --shadow-luxury: 0 25px 50px -12px rgba(26, 20, 16, 0.15);
+  --shadow-glow: 0 0 40px rgba(184, 149, 108, 0.15);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body antialiased transition-colors duration-500;
+    background-color: var(--color-cream);
+    color: var(--color-espresso);
+  }
+
+  body.dark {
+    background-color: var(--color-charcoal);
+    color: var(--color-cream);
+  }
+
+  ::selection {
+    background: var(--color-bronze);
+    color: white;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #b8956c 0%, #d4b896 50%, #b8956c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glass-panel {
+    background: rgba(247, 243, 238, 0.65);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--color-glass-border);
+  }
+
+  .dark .glass-panel {
+    background: rgba(26, 20, 16, 0.75);
+    border-color: rgba(184, 149, 108, 0.15);
+  }
+
+  .luxury-shadow {
+    box-shadow: var(--shadow-luxury);
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.swiper-pagination-bullet {
+  background: var(--color-bronze) !important;
+  opacity: 0.4 !important;
+}
+
+.swiper-pagination-bullet-active {
+  opacity: 1 !important;
+  width: 24px !important;
+  border-radius: 4px !important;
+}
